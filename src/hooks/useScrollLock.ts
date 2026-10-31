@@ -1,0 +1,22 @@
+import { useEffect } from "react";
+import { getScrollbarWidth } from "../utils/scrollbar";
+
+export function useScrollLock(enabled: boolean): void {
+  useEffect(() => {
+    if (!enabled) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = getScrollbarWidth();
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+    };
+  }, [enabled]);
+}
